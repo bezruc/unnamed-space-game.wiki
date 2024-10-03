@@ -1,3 +1,5 @@
+This page describes each view in frontend part of the game. Views can be nested, in such case there will be section with Child views and further info.
+
 # Lobby
 
 ## Description
