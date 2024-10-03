@@ -1,13 +1,15 @@
-# Description
+# Lobby
+
+## Description
 
 Lobby view serves as the first point of contact with the user, offers controlls to manage existing sessions, create new ones or join existing ones.
 
-# Requirements
+## Requirements
 
 - visiting MUST not interrupt or close ongoing game
 - TBD
 
-# Action flowchart
+## Action flowchart
 ```mermaid
 flowchart TD
     A([Visit Lobby view])
@@ -87,4 +89,20 @@ flowchart TD
     T --> |No| Z
     U --> |No| K
     U --> |Yes| Z
+```
+
+# Game
+
+## Description
+
+TBD
+
+## Requirements
+
+- TBD
+
+## Action flowchart
+```mermaid
+flowchart TD
+    A([Visit Game view])
 ```
