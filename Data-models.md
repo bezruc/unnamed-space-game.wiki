@@ -35,3 +35,29 @@ erDiagram
     }
 
 ```
+
+### Phase
+
+Also called state, changed by actions made by owner or by all players abandoning the session.
+
+```mermaid
+stateDiagram
+    [*] --> NEW
+    NEW --> LIVE
+    NEW --> CANCELED
+    LIVE --> COMPLETED
+    LIVE --> CANCELED
+    COMPLETED --> [*]
+    CANCELED --> [*]
+```
+
+### Player status
+
+```mermaid
+stateDiagram
+    [*] --> JOINED
+    JOINED --> PLAYING
+    JOINED --> ABANDONED
+    PLAYING --> ABANDONED
+    ABANDONED --> [*]
+```
