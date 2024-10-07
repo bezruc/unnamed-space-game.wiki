@@ -117,6 +117,73 @@ flowchart TD
     U --> |Yes| Z
 ```
 
+### Endpoints
+
+#### GET /sessions
+
+Returns all sessions for given user ID.
+
+Request: `{ userId: int }`<br/>
+Response: `Session[]`
+
+#### POST /sessions
+
+Create new session with given name, set given user Id as owner and first Player. Return new Session.
+
+Request: `{ name: string, userId: int }`<br/>
+Response: `new Session`
+
+#### PUT /sessions/{id}/{action}
+
+Used to join, change owner, start, cancel or leave session, depending on the action. 
+
+##### Join
+
+Returns 200 and joined session, 404 if not existent or 409 if user already in players.
+
+Action: join<br/>
+Request: `{ userId: int }`<br/>
+Response: `200` and joined session, `404` if not existent or `409` if user already in players.
+
+##### Change owner
+
+Changes owner of the session, new must be player that's member of the session, can only be requested by the current owner.
+
+Action: chown<br/>
+Request: `{ userId: int, newOwnerId: int }`<br/>
+Response: Returns `200`, `404` if player managed to leave before the request was sent.
+
+##### Start
+
+Puts session into LIVE phase, all players into PLAYING status.
+
+Action: start<br/>
+Request: `{ userId: int }`<br/>
+Response: Returns `200` or `409` if not enough players.
+
+##### Leave
+
+Removes the player from the session, can be requested only by non-owners.
+
+Action: leave<br/>
+Request: `{ userId: int }`<br/>
+Response: Returns `200`, `404` if player was kicked before the request was sent.
+
+##### Cancel
+
+Puts session into CANCELED phase. Can be requested only by owner.
+
+Action: cancel<br/>
+Request: `{ userId: int }`<br/>
+Response: Returns `200` or `409` if session is already canceled or has been completed.
+
+#### DELETE /sessions/{id}/player/{playerId}
+
+Kick (delete) player from the session, can be requested only by owner.
+
+Request: `{ userId: int }`<br/>
+Response: Returns `200` or `404` if user already left before the request was sent.
+
 # Game
 
 ## Description
