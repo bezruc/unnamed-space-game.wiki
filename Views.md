@@ -21,7 +21,7 @@ flowchart TD
     
     E[Click: CREATE button]
     F[/Enter: new session name/]
-    G[Open session detail]
+    G[Open session detail<br/> RENDERs: players table, session details]
     
     H[Click: JOIN button]
     I[/Enter: existing session ID/]
@@ -29,8 +29,14 @@ flowchart TD
     J[Click: DETAIL button on existing session]
     K{Is owner?}
 
-    L[Render: OPEN, CHANGE OWNER buttons, players table, session details]
-    M[Render: OPEN, LEAVE buttons, players table, session details]
+    L0{Session phase?}
+    Lnew[Render: START, CANCEL, CHANGE OWNER buttons]
+    L[Render: OPEN, CANCEL, CHANGE OWNER buttons]
+    LM[Render: LEAVE button]
+
+    M0{Session phase?}
+    M[Render: OPEN, LEAVE buttons]
+
 
     N[Click: CHANGE OWNER button]
     O[/Select: Player from lobby/]
@@ -39,6 +45,10 @@ flowchart TD
     Q{Confirm}
 
     R[Click: OPEN button]
+    subgraph START
+        Rstart[Click: START button]
+    end
+    Rcancel[Click: CANCEL button]
     S[Check: current game state]
     T{Uncommited actions?}
     U{Confirm lose progress}
@@ -67,22 +77,36 @@ flowchart TD
 
     D --> J --> G
     G --> K
-    K -->|Yes| L
-    K -->|No| M
+    K -->|Yes| L0
+    L0 -->|NEW| Lnew
+    L0 -->|LIVE| L
+    L0 -->|COMPLETED &vert; CANCELED| LM
 
-    L --> N
+
+    K -->|No| M0
+    M0 -->|LIVE| M
+    M0 -->|NEW &vert; COMPLETED &vert; CANCELED| LM
+
+    
     subgraph CHANGE OWNER
     N --> O
     end
     O  --> M
     M --> P
-    subgraph LEAVE
+    subgraph LEAVE or CANCEL
     P --> Q
+    Rcancel --> Q
     end
     Q -->|Yes| B
     Q -->|No| M
 
+    Lnew --> Rstart --> Z
+    Lnew -->  Rcancel
+    Lnew --> N
     L --> R
+    L --> Rcancel
+    L --> N
+    LM --> P
     M --> R
     subgraph OPEN
     R --> S --> T
